@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChemCore | Precision Synthesis for Global Industry</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #1e293b;
+            scroll-behavior: smooth;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.1) 0, transparent 50%),
+                        radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.1) 0, transparent 50%),
+                        #ffffff;
+        }
+
+        .product-card {
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-12px);
+            border-color: #2563eb;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+        }
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: scale(1.02);
+            box-shadow: 0 20px 25px -5px rgba(37, 99, 235, 0.4);
+        }
+
+        .hidden-page { display: none; }
+        
+        .page-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Menu Transition */
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Trusted By Marquee */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee {
+            display: flex;
+            width: fit-content;
+            animation: scroll 30s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- NAVIGATION -->
+    <header class="fixed w-full z-50 glass-nav border-b border-slate-100">
+        <div class="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center cursor-pointer group" onclick="navigateTo('home')">
+                <div class="w-8 h-8 md:w-10 md:h-10 bg-blue-600 rounded-lg md:rounded-xl flex items-center justify-center mr-3 group-hover:rotate-12 transition-transform shadow-lg shadow-blue-200">
+                    <i class="fas fa-atom text-white text-sm md:text-base"></i>
+                </div>
+                <div>
+                    <span class="text-lg md:text-xl font-extrabold tracking-tight text-slate-900 block leading-none">CHEMCORE</span>
+                    <span class="text-[8px] md:text-[10px] font-bold text-blue-500 uppercase tracking-[0.2em]">Industries</span>
+                </div>
+            </div>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center space-x-10">
+                <a href="javascript:void(0)" onclick="navigateTo('products')" class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition">Solutions</a>
+                <a href="javascript:void(0)" onclick="navigateTo('about')" class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition">Our Science</a>
+                <a href="javascript:void(0)" onclick="navigateTo('contact')" class="text-sm font-semibold text-slate-600 hover:text-blue-600 transition">Ethics</a>
+                <div class="h-6 w-px bg-slate-200 mx-2"></div>
+                <button onclick="navigateTo('contact')" class="text-sm font-bold text-blue-600 hover:text-blue-700">Client Portal</button>
+                <button onclick="navigateTo('contact')" class="btn-primary text-white px-7 py-2.5 rounded-full text-sm font-bold">Request Sample</button>
+            </nav>
+
+            <button class="lg:hidden text-slate-900 text-xl" onclick="toggleMobileMenu(true)">
+                <i class="fas fa-bars-staggered"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-white flex flex-col p-8 lg:hidden">
+        <div class="flex justify-between items-center mb-12">
+            <div class="flex items-center">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                    <i class="fas fa-atom text-white text-sm"></i>
+                </div>
+                <span class="text-lg font-extrabold tracking-tight text-slate-900">CHEMCORE</span>
+            </div>
+            <button onclick="toggleMobileMenu(false)" class="text-slate-900 text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="flex flex-col space-y-8">
+            <a href="javascript:void(0)" onclick="navigateTo('products'); toggleMobileMenu(false)" class="text-2xl font-bold text-slate-900">Solutions</a>
+            <a href="javascript:void(0)" onclick="navigateTo('about'); toggleMobileMenu(false)" class="text-2xl font-bold text-slate-900">Our Science</a>
+            <a href="javascript:void(0)" onclick="navigateTo('contact'); toggleMobileMenu(false)" class="text-2xl font-bold text-slate-900">Ethics</a>
+            <a href="javascript:void(0)" onclick="navigateTo('contact'); toggleMobileMenu(false)" class="text-2xl font-bold text-blue-600">Client Portal</a>
+        </nav>
+        <div class="mt-auto">
+            <button onclick="navigateTo('contact'); toggleMobileMenu(false)" class="w-full btn-primary text-white py-5 rounded-2xl font-bold text-lg">Request Sample</button>
+        </div>
+    </div>
+
+    <main class="pt-16 md:pt-20">
+        <!-- 1. HOME PAGE -->
+        <section id="home-page" class="page-fade-in">
+            <!-- Hero -->
+            <div class="hero-gradient min-h-[90vh] md:min-h-[85vh] flex items-center relative overflow-hidden">
+                <div class="container mx-auto px-4 md:px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10 py-12">
+                    <div class="text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 px-4 py-2 rounded-full mb-6 md:mb-8">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-600"></span>
+                            </span>
+                            <span class="text-[10px] md:text-xs font-extrabold text-blue-700 uppercase tracking-widest">Available for Q4 Partnerships</span>
+                        </div>
+                        <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 leading-tight md:leading-[1.05] mb-6 md:mb-8">
+                            Molecular integrity. <br>
+                            <span class="text-blue-600 text-3xl md:text-6xl lg:text-7xl">Industrial scale.</span>
+                        </h1>
+                        <p class="text-base md:text-xl text-slate-600 mb-8 md:mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                            The agile alternative to legacy chemical giants. We specialize in high-purity synthesis and sustainable material engineering.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <button onclick="navigateTo('products')" class="btn-primary text-white px-8 md:px-10 py-4 rounded-xl md:rounded-2xl font-bold text-base md:text-lg">View Product Line</button>
+                            <button onclick="navigateTo('about')" class="bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 px-8 md:px-10 py-4 rounded-xl md:rounded-2xl font-bold text-base md:text-lg transition">Whitepaper</button>
+                        </div>
+                    </div>
+                    <div class="relative mt-8 lg:mt-0 px-4 md:px-0">
+                        <div class="relative rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl border-4 md:border-8 border-white">
+                            <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&q=80&w=1000" class="w-full h-64 md:h-full object-cover" alt="Chemistry Lab">
+                        </div>
+                        <!-- Floating Trust Badge -->
+                        <div class="absolute -bottom-4 -left-2 md:-bottom-6 md:-left-6 bg-white p-4 md:p-6 rounded-2xl md:rounded-3xl shadow-xl border border-slate-100 flex items-center gap-3 md:gap-4">
+                            <div class="w-10 h-10 md:w-12 md:h-12 bg-emerald-50 rounded-full flex items-center justify-center">
+                                <i class="fas fa-shield-halved text-emerald-600 text-lg md:text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-[8px] md:text-xs font-bold text-slate-400 uppercase tracking-widest">Compliance</p>
+                                <p class="text-xs md:text-sm font-extrabold text-slate-900">ISO 9001 Certified</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client Marquee -->
+            <div class="py-8 md:py-12 bg-white overflow-hidden border-b border-slate-50">
+                <p class="text-center text-[9px] md:text-xs font-bold text-slate-400 uppercase tracking-[0.2em] md:tracking-[0.3em] mb-6 md:mb-8 px-4">Trusted by industry leaders in Aerospace, Pharma, & Energy</p>
+                <div class="marquee opacity-50 grayscale">
+                    <div class="flex space-x-12 md:space-x-20 items-center px-6">
+                        <span class="text-xl md:text-2xl font-black text-slate-400 tracking-tighter uppercase italic">Skyline Aero</span>
+                        <span class="text-xl md:text-2xl font-black text-slate-400 tracking-tighter uppercase italic">NovaPower</span>
+                        <span class="text-xl md:text-2xl font-black text-slate-400 tracking-tighter uppercase italic">BioFlux</span>
+                        <span class="text-xl md:text-2xl font-black text-slate-400 tracking-tighter uppercase italic">QuantLab</span>
+                        <span class="text-xl md:text-2xl font-black text-slate-400 tracking-tighter uppercase italic">Vertex Materials</span>
+                    </div>
+                    <div class="flex space-x-12 md:space-x-20 items-center px-6">
+                        <span class="text-xl md:text-2xl font-black text-slate-400 tracking-tighter uppercase italic">Skyline Aero</span>
+                        <span class="text-xl md:text-2xl font-black text-slate-400 tracking-tighter uppercase italic">NovaPower</span>
+                        <span class="text-xl md:text-2xl font-black text-slate-400 tracking-tighter uppercase italic">BioFlux</span>
+                        <span class="text-xl md:text-2xl font-black text-slate-400 tracking-tighter uppercase italic">QuantLab</span>
+                        <span class="text-xl md:text-2xl font-black text-slate-400 tracking-tighter uppercase italic">Vertex Materials</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="py-16 md:py-24 bg-slate-50">
+                <div class="container mx-auto px-4 md:px-6">
+                    <div class="text-center max-w-2xl mx-auto mb-12 md:mb-20">
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 md:mb-6 leading-tight">Built for scale, <br>optimized for speed.</h2>
+                        <p class="text-slate-600 text-sm md:text-base">We bridged the gap between lab-scale innovation and industrial-grade reliability.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
+                        <div class="bg-white p-8 md:p-10 rounded-3xl md:rounded-[2.5rem] shadow-sm border border-slate-100">
+                            <div class="w-12 h-12 md:w-14 md:h-14 bg-blue-50 text-blue-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-6 md:mb-8">
+                                <i class="fas fa-flask-vial text-xl md:text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4">On-Demand Synthesis</h3>
+                            <p class="text-slate-500 leading-relaxed text-sm">Rapid customization of polymers and solvents in weeks, not months.</p>
+                        </div>
+                        <div class="bg-white p-8 md:p-10 rounded-3xl md:rounded-[2.5rem] shadow-sm border border-slate-100">
+                            <div class="w-12 h-12 md:w-14 md:h-14 bg-emerald-50 text-emerald-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-6 md:mb-8">
+                                <i class="fas fa-leaf text-xl md:text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4">Green Chemistry First</h3>
+                            <p class="text-slate-500 leading-relaxed text-sm">Audited for E-factor efficiency, prioritizing solvent recovery and non-toxic catalysis.</p>
+                        </div>
+                        <div class="bg-white p-8 md:p-10 rounded-3xl md:rounded-[2.5rem] shadow-sm border border-slate-100">
+                            <div class="w-12 h-12 md:w-14 md:h-14 bg-amber-50 text-amber-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-6 md:mb-8">
+                                <i class="fas fa-truck-fast text-xl md:text-2xl"></i>
+                            </div>
+                            <h3 class="text-lg md:text-xl font-bold mb-3 md:mb-4">Global Fulfillment</h3>
+                            <p class="text-slate-500 leading-relaxed text-sm">Synthesis hubs in the EU and NA ensure consistent supply chains.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PRODUCTS PAGE -->
+        <section id="products-page" class="page-fade-in hidden-page py-16 md:py-24">
+            <div class="container mx-auto px-4 md:px-6">
+                <div class="flex flex-col lg:flex-row lg:justify-between lg:items-end mb-12 md:mb-16 gap-6">
+                    <div class="max-w-xl">
+                        <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 md:mb-6">Chemical Solutions</h2>
+                        <p class="text-slate-600 text-base md:text-lg">High-purity reagents and materials engineered for reliability across sectors.</p>
+                    </div>
+                    <div class="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 no-scrollbar">
+                        <button class="bg-blue-600 text-white px-5 py-2 rounded-full text-xs font-bold whitespace-nowrap">All Products</button>
+                        <button class="bg-slate-100 text-slate-600 px-5 py-2 rounded-full text-xs font-bold hover:bg-slate-200 transition whitespace-nowrap">Polymers</button>
+                        <button class="bg-slate-100 text-slate-600 px-5 py-2 rounded-full text-xs font-bold hover:bg-slate-200 transition whitespace-nowrap">Electrolytes</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    <!-- Product 1 -->
+                    <div class="product-card bg-white rounded-3xl md:rounded-[2.5rem] border border-slate-100 p-6 md:p-8 shadow-sm cursor-pointer" onclick="navigateTo('product-details')">
+                        <div class="aspect-square bg-slate-50 rounded-2xl md:rounded-3xl mb-6 md:mb-8 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover opacity-80" alt="Polymer">
+                        </div>
+                        <div class="flex justify-between items-start mb-3 md:mb-4">
+                            <h3 class="text-xl md:text-2xl font-bold text-slate-900">CorePolymer Alpha</h3>
+                            <span class="bg-blue-50 text-blue-600 text-[8px] md:text-[10px] font-black uppercase px-2 py-1 rounded">New</span>
+                        </div>
+                        <p class="text-slate-500 text-xs md:text-sm mb-6 md:mb-8 leading-relaxed">High-performance carbon-neutral thermoplastic designed for aerospace.</p>
+                        <div class="flex items-center justify-between pt-6 border-t border-slate-50">
+                            <span class="text-slate-900 font-bold text-sm">99.98% Purity</span>
+                            <span class="text-blue-600 font-bold text-sm flex items-center gap-2">Details <i class="fas fa-arrow-right text-[10px]"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card bg-white rounded-3xl md:rounded-[2.5rem] border border-slate-100 p-6 md:p-8 shadow-sm cursor-pointer" onclick="navigateTo('product-details')">
+                        <div class="aspect-square bg-slate-50 rounded-2xl md:rounded-3xl mb-6 md:mb-8 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover opacity-80" alt="Battery">
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-slate-900 mb-3 md:mb-4">NeoIon Electrolyte</h3>
+                        <p class="text-slate-500 text-xs md:text-sm mb-6 md:mb-8 leading-relaxed">Advanced liquid electrolyte solution for ultra-fast charging solid-state battery cells.</p>
+                        <div class="flex items-center justify-between pt-6 border-t border-slate-50">
+                            <span class="text-slate-900 font-bold text-sm">Lab Certified</span>
+                            <span class="text-blue-600 font-bold text-sm flex items-center gap-2">Details <i class="fas fa-arrow-right text-[10px]"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="product-card bg-white rounded-3xl md:rounded-[2.5rem] border border-slate-100 p-6 md:p-8 shadow-sm cursor-pointer" onclick="navigateTo('product-details')">
+                        <div class="aspect-square bg-slate-50 rounded-2xl md:rounded-3xl mb-6 md:mb-8 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover opacity-80" alt="Lab">
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-bold text-slate-900 mb-3 md:mb-4">BioSolv-99</h3>
+                        <p class="text-slate-500 text-xs md:text-sm mb-6 md:mb-8 leading-relaxed">Plant-derived cleaning agent for sterile pharmaceutical environments.</p>
+                        <div class="flex items-center justify-between pt-6 border-t border-slate-50">
+                            <span class="text-slate-900 font-bold text-sm">REACH Compliant</span>
+                            <span class="text-blue-600 font-bold text-sm flex items-center gap-2">Details <i class="fas fa-arrow-right text-[10px]"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PRODUCT DETAILS -->
+        <section id="product-details-page" class="page-fade-in hidden-page py-16 md:py-24">
+            <div class="container mx-auto px-4 md:px-6">
+                <button onclick="navigateTo('products')" class="text-slate-400 mb-8 md:mb-12 flex items-center gap-3 hover:text-blue-600 transition font-bold text-sm">
+                    <i class="fas fa-arrow-left"></i> Back to Catalog
+                </button>
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+                    <div class="relative">
+                        <div class="aspect-square rounded-3xl md:rounded-[3rem] overflow-hidden border border-slate-100 shadow-xl">
+                            <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover" alt="Product">
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-4 mb-6 md:mb-8">
+                            <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-[8px] md:text-[10px] font-black uppercase tracking-widest">In Stock</span>
+                            <span class="text-slate-400 text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em]">Ref: CP-A-01</span>
+                        </div>
+                        <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 md:mb-8 leading-tight">CorePolymer Alpha</h1>
+                        <p class="text-slate-600 text-base md:text-xl leading-relaxed mb-8 md:mb-10">Our premier structural polymer, synthesized via carbon-capture protocols. Alpha offers a unique strength-to-weight ratio tailored specifically for high-stress aerospace applications.</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-8 mb-10 md:mb-12">
+                            <div class="p-6 md:p-8 bg-slate-50 rounded-2xl md:rounded-3xl">
+                                <span class="block text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Viscosity</span>
+                                <span class="text-2xl md:text-3xl font-extrabold text-slate-900">12.4 Pa·s</span>
+                            </div>
+                            <div class="p-6 md:p-8 bg-slate-50 rounded-2xl md:rounded-3xl">
+                                <span class="block text-slate-400 text-[10px] font-black uppercase tracking-widest mb-1">Shelf Life</span>
+                                <span class="text-2xl md:text-3xl font-extrabold text-slate-900">24 Months</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="navigateTo('contact')" class="btn-primary text-white flex-1 py-4 md:py-5 rounded-xl md:rounded-2xl font-bold text-base md:text-lg">Request TDS</button>
+                            <button class="flex-1 border border-slate-200 py-4 md:py-5 rounded-xl md:rounded-2xl font-bold hover:bg-slate-50 transition text-base md:text-lg flex items-center justify-center gap-3">
+                                <i class="fas fa-file-pdf"></i> SDS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ABOUT/SCIENCE -->
+        <section id="about-page" class="page-fade-in hidden-page py-16 md:py-24">
+            <div class="container mx-auto px-4 md:px-6">
+                <div class="max-w-4xl mx-auto mb-16 md:mb-24 text-center lg:text-left">
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-6 md:mb-8 leading-tight">The Science of Stability.</h2>
+                    <p class="text-lg md:text-xl text-slate-600 leading-relaxed">Founded by a consortium of synthetic chemists, ChemCore was built to tackle move breakthrough discovery to reliable industrial supply.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+                    <div class="grid grid-cols-2 gap-4 md:gap-6 order-2 md:order-1">
+                        <div class="aspect-[3/4] bg-slate-100 rounded-2xl md:rounded-3xl overflow-hidden mt-6 md:mt-12 shadow-lg">
+                            <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover" alt="Lab 1">
+                        </div>
+                        <div class="aspect-[3/4] bg-slate-100 rounded-2xl md:rounded-3xl overflow-hidden shadow-lg">
+                            <img src="https://images.unsplash.com/photo-1628177142898-93e36e4e3a50?auto=format&fit=crop&q=80&w=500" class="w-full h-full object-cover" alt="Lab 2">
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <h3 class="text-2xl md:text-3xl font-bold text-slate-900 mb-8 md:mb-10 text-center md:text-left">Quality Commitment</h3>
+                        <div class="space-y-8 md:space-y-10">
+                            <div class="flex gap-4 md:gap-6">
+                                <div class="w-10 h-10 md:w-12 md:h-12 shrink-0 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg text-sm md:text-base font-bold">1</div>
+                                <div>
+                                    <h4 class="font-bold text-base md:text-lg mb-1 md:mb-2">Traceability</h4>
+                                    <p class="text-slate-500 text-xs md:text-sm">Every batch carries a unique digital fingerprint, allowing full lifecycle tracking.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 md:gap-6">
+                                <div class="w-10 h-10 md:w-12 md:h-12 shrink-0 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg text-sm md:text-base font-bold">2</div>
+                                <div>
+                                    <h4 class="font-bold text-base md:text-lg mb-1 md:mb-2">AI Control</h4>
+                                    <p class="text-slate-500 text-xs md:text-sm">AI-driven thermal regulation ensures specification purity within 0.001%.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CONTACT -->
+        <section id="contact-page" class="page-fade-in hidden-page py-16 md:py-24">
+            <div class="container mx-auto px-4 md:px-6">
+                <div class="max-w-6xl mx-auto flex flex-col lg:flex-row shadow-2xl rounded-3xl md:rounded-[3rem] overflow-hidden">
+                    <div class="bg-slate-900 text-white p-8 md:p-16 lg:w-2/5 relative overflow-hidden">
+                        <div class="relative z-10">
+                            <h2 class="text-3xl md:text-4xl font-extrabold mb-6 md:mb-8">Initiate Partnership.</h2>
+                            <p class="text-slate-400 text-base md:text-lg mb-8 md:mb-12">Our procurement and technical teams are ready to discuss your custom specifications.</p>
+                            
+                            <div class="space-y-8 md:space-y-10">
+                                <div class="flex items-center gap-4 md:gap-6">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 bg-white/10 rounded-xl md:rounded-2xl flex items-center justify-center"><i class="fas fa-globe"></i></div>
+                                    <div>
+                                        <p class="text-[10px] font-bold text-slate-500 uppercase">Headquarters</p>
+                                        <p class="font-bold text-sm md:text-base">Zurich, Switzerland</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4 md:gap-6">
+                                    <div class="w-10 h-10 md:w-12 md:h-12 bg-white/10 rounded-xl md:rounded-2xl flex items-center justify-center"><i class="fas fa-envelope"></i></div>
+                                    <div>
+                                        <p class="text-[10px] font-bold text-slate-500 uppercase">General Inquiry</p>
+                                        <p class="font-bold text-sm md:text-base">hello@chemcore.io</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-0 right-0 w-32 md:w-64 h-32 md:h-64 bg-blue-600/20 blur-[60px] md:blur-[100px]"></div>
+                    </div>
+                    <div class="bg-white p-8 md:p-16 lg:w-3/5">
+                        <form onsubmit="event.preventDefault(); showSuccess()" class="space-y-5 md:space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest px-2">Your Name</label>
+                                    <input type="text" class="w-full bg-slate-50 border border-slate-100 rounded-xl md:rounded-2xl px-5 md:px-6 py-3 md:py-4 outline-none focus:ring-2 focus:ring-blue-100 transition" placeholder="John Doe" required>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest px-2">Work Email</label>
+                                    <input type="email" class="w-full bg-slate-50 border border-slate-100 rounded-xl md:rounded-2xl px-5 md:px-6 py-3 md:py-4 outline-none focus:ring-2 focus:ring-blue-100 transition" placeholder="john@company.com" required>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest px-2">Inquiry Type</label>
+                                <select class="w-full bg-slate-50 border border-slate-100 rounded-xl md:rounded-2xl px-5 md:px-6 py-3 md:py-4 outline-none focus:ring-2 focus:ring-blue-100 transition appearance-none cursor-pointer">
+                                    <option>Technical Data Sheet Request</option>
+                                    <option>Bulk Quote</option>
+                                    <option>Custom Synthesis Consulting</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest px-2">Message</label>
+                                <textarea class="w-full bg-slate-50 border border-slate-100 rounded-xl md:rounded-2xl px-5 md:px-6 py-3 md:py-4 outline-none focus:ring-2 focus:ring-blue-100 transition h-24 md:h-32" placeholder="Requirements..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full btn-primary text-white py-4 md:py-5 rounded-xl md:rounded-2xl font-bold text-base md:text-lg">Send Inquiry</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SUCCESS MODAL -->
+    <div id="success-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-md z-[100] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] md:rounded-[3rem] p-8 md:p-12 max-w-sm md:max-w-md w-full text-center shadow-2xl border border-slate-100">
+            <div class="w-20 h-20 md:w-24 md:h-24 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 md:mb-8">
+                <i class="fas fa-paper-plane text-3xl md:text-4xl"></i>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-4">Request Sent</h3>
+            <p class="text-slate-500 mb-8 md:mb-10 text-sm md:text-base leading-relaxed">Thank you. A technical advisor will contact you within 12 hours.</p>
+            <button onclick="closeModal()" class="w-full bg-slate-900 text-white py-4 md:py-5 rounded-xl md:rounded-2xl font-bold text-base md:text-lg hover:bg-slate-800 transition">Back to Site</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white pt-16 md:pt-24 pb-8 md:pb-12 border-t border-slate-100">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-16 mb-16 md:mb-20">
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-6">
+                        <div class="w-8 h-8 md:w-10 md:h-10 bg-blue-600 rounded-lg md:rounded-xl flex items-center justify-center mr-3">
+                            <i class="fas fa-atom text-white text-sm md:text-base"></i>
+                        </div>
+                        <span class="text-xl md:text-2xl font-black text-slate-900">CHEMCORE</span>
+                    </div>
+                    <p class="text-slate-500 text-base md:text-lg leading-relaxed mb-8 max-w-sm">
+                        Driving industrial progress through molecular precision and ethical practices.
+                    </p>
+                    <div class="flex gap-6">
+                        <a href="#" class="text-slate-400 hover:text-blue-600 transition text-xl md:text-2xl"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-blue-600 transition text-xl md:text-2xl"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-extrabold text-slate-900 mb-6 uppercase text-[10px] tracking-[0.2em]">Our Science</h4>
+                    <ul class="space-y-3 text-slate-500 font-semibold text-xs md:text-sm">
+                        <li><a href="#" class="hover:text-blue-600 transition">Synthetic Polymers</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">Ionic Liquids</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">Custom Synthesis</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-extrabold text-slate-900 mb-6 uppercase text-[10px] tracking-[0.2em]">Corporate</h4>
+                    <ul class="space-y-3 text-slate-500 font-semibold text-xs md:text-sm">
+                        <li><a href="#" class="hover:text-blue-600 transition">Leadership</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">Ethics</a></li>
+                        <li><a href="#" class="hover:text-blue-600 transition">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-100 flex flex-col lg:flex-row justify-between items-center text-[8px] md:text-[10px] font-black text-slate-400 uppercase tracking-[0.1em] md:tracking-[0.2em] text-center lg:text-left gap-4">
+                <p>&copy; 2024 ChemCore AG. ALL RIGHTS RESERVED.</p>
+                <div class="flex flex-wrap justify-center gap-6 md:gap-10">
+                    <a href="#" class="hover:text-slate-900">Privacy</a>
+                    <a href="#" class="hover:text-slate-900">Ethics</a>
+                    <a href="#" class="hover:text-slate-900">Safety</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu(show) {
+            const menu = document.getElementById('mobile-menu');
+            if (show) {
+                menu.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            } else {
+                menu.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function navigateTo(pageId) {
+            const pages = ['home-page', 'products-page', 'product-details-page', 'about-page', 'contact-page'];
+            pages.forEach(id => {
+                const el = document.getElementById(id);
+                if(el) el.classList.add('hidden-page');
+            });
+
+            const activePage = document.getElementById(pageId + '-page');
+            if(activePage) {
+                activePage.classList.remove('hidden-page');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function showSuccess() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            navigateTo('home');
+        }
+
+        window.onload = () => navigateTo('home');
+    </script>
+</body>
+</html>
